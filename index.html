@@ -25,21 +25,25 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:cro
 #go{margin-top:.8em;background:var(--amber);color:#111;border:0;padding:.7em 1.6em;font:inherit;font-size:clamp(14px,2.2vw,24px);cursor:pointer}
 #go:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #banner{position:absolute;top:30%;width:100%;text-align:center;font-size:clamp(22px,5vw,56px);color:var(--amber);text-shadow:0 3px 0 #000;pointer-events:none;opacity:0;transition:opacity .4s}
+#shop{position:absolute;right:2%;top:12%;width:min(36%,340px);background:rgba(16,18,20,.9);border:2px solid var(--amber);padding:.7em 1em;font-size:clamp(10px,1.5vw,16px);line-height:1.7;display:none;color:var(--ink)}
+#shop small{color:#c9bfa8}
+.it{display:flex;justify-content:space-between;gap:1em}.it span:last-child{color:var(--amber)}.it.no{opacity:.45}
 </style>
 </head>
 <body>
 <div id="wrap">
-  <canvas id="c" width="480" height="270"></canvas>
-  <div id="top"><span>Волна <span id="wave">1</span></span><span>Мутантов: <span id="left">0</span></span><span>Очки <span id="score">0</span></span></div>
+  <canvas id="c" width="640" height="360"></canvas>
+  <div id="top"><span>Волна <span id="wave">1</span></span><span>Мутантов: <span id="left">0</span></span><span>Монеты <span id="score">0</span></span></div>
   <div id="banner"></div>
   <div id="hud">
     <div><small>Здоровье</small><span id="hp">100</span><div class="bar"><div id="hpb"></div></div></div>
-    <div style="text-align:right"><small>Патроны</small><span id="ammo">12</span> / 12</div>
+    <div style="text-align:right"><small id="wn">Пистолет</small><span id="ammo">12</span> / <span id="mag">12</span></div>
   </div>
+  <div id="shop"></div>
   <div id="msg">
     <h1 id="title">БУНКЕР-7</h1>
     <p id="sub">Мутанты прорвались на нижний уровень. Продержись как можно дольше: с каждой волной их больше, и они быстрее.</p>
-    <p><b>WASD</b> — ходить · <b>мышь</b> или <b>← →</b> — поворот · <b>клик / пробел</b> — огонь · <b>R</b> — перезарядка</p>
+    <p><b>WASD</b> — ходить · <b>мышь</b> или <b>← →</b> — поворот · <b>клик / пробел</b> — огонь · <b>R</b> — перезарядка · <b>1–4</b> — оружие. Между волнами 20 секунд на магазин: <b>5–8</b> — улучшения, <b>Enter</b> — пропустить паузу. Вверх/вниз смотрите мышью или стрелками.</p>
     <button id="go">Начать</button>
   </div>
 </div>
